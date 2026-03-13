@@ -22,6 +22,11 @@
     --teal:      #2ab8a8;
     --teal-dim:  #1a6860;
     --bright:    #e4e5d0;
+    --step0: #c8a84a;
+    --step1: #4a9ee0;
+    --step2: #48c870;
+    --step3: #d84848;
+    --step4: #b858c8;
   }
 
   html, body {
@@ -32,13 +37,14 @@
     min-height: 100vh;
   }
 
-  /* ── Header ── */
   header {
     padding: 1.25rem 2rem;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .header-title {
     font-family: 'Syne', sans-serif;
@@ -48,17 +54,50 @@
     letter-spacing: 0.02em;
   }
   .header-sub {
-    font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-dim);
   }
 
-  /* ── Main ── */
-  .main { padding: 1.5rem 2rem 2.5rem; max-width: 1100px; }
+  .main { padding: 1.5rem 2rem 2.5rem; max-width: 1200px; }
 
-  /* ── Note selector ── */
+  /* ── Mode tabs ── */
+  .mode-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .mode-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-radius: 3px 3px 0 0;
+    position: relative;
+    bottom: -1px;
+    transition: all 0.1s;
+  }
+  .mode-tab.active {
+    border-color: var(--border);
+    border-bottom-color: var(--bg);
+    background: var(--bg);
+    color: var(--gold);
+  }
+  .mode-tab:hover:not(.active) { color: var(--text); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── Shared label ── */
   .selector-label {
     font-size: 10px;
     letter-spacing: 0.16em;
@@ -66,37 +105,98 @@
     color: var(--text-dim);
     margin-bottom: 10px;
   }
-  .note-grid {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-  }
+
+  /* ── Note grid ── */
+  .note-grid { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 1.5rem; }
   .note-btn {
     font-family: 'Syne', sans-serif;
     font-size: 15px;
     font-weight: 600;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--border2);
     background: var(--bg2);
     color: var(--text-mid);
     cursor: pointer;
     border-radius: 3px;
     transition: all 0.08s;
-    letter-spacing: 0.01em;
   }
   .note-btn:hover { border-color: var(--gold-dim); color: var(--text); }
-  .note-btn.active {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: var(--bg3);
-  }
+  .note-btn.active { border-color: var(--gold); color: var(--gold); background: var(--bg3); }
 
-  /* ── Summary line ── */
+  /* ── Walk config ── */
+  .walk-config {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .config-group { display: flex; flex-direction: column; gap: 6px; }
+  .config-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .config-select {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888878'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 24px;
+  }
+  .config-select:focus { border-color: var(--gold-dim); }
+
+  .note-select-mini {
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .note-mini-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 600;
+    width: 36px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border2);
+    background: var(--bg2);
+    color: var(--text-mid);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.08s;
+  }
+  .note-mini-btn:hover { border-color: var(--teal); color: var(--text); }
+  .note-mini-btn.active { border-color: var(--teal); color: var(--teal); background: var(--bg3); }
+
+  /* ── Walk button ── */
+  .walk-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    padding: 10px 28px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.1s;
+    margin-bottom: 1.5rem;
+  }
+  .walk-btn:hover { background: #3a2c0c; color: var(--bright); }
+
+  /* ── Summary ── */
   .summary {
     font-size: 10px;
     letter-spacing: 0.14em;
@@ -108,15 +208,55 @@
   .summary .note-name { color: var(--gold); font-weight: 600; }
   .summary .count { color: var(--teal); }
 
-  /* ── Neck container ── */
+  /* ── Neck ── */
   .neck-wrap {
     background: var(--bg2);
     border: 1px solid var(--border);
     border-radius: 3px;
     padding: 1.5rem 0.75rem 1rem;
     overflow-x: auto;
+    margin-bottom: 1rem;
   }
-  svg#neck { display: block; width: 100%; min-width: 700px; }
+  svg#neck, svg#neck2 { display: block; width: 100%; min-width: 700px; }
+
+  /* ── Walk steps panel ── */
+  .walk-steps {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .step-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    min-width: 130px;
+    flex: 1;
+    max-width: 200px;
+  }
+  .step-card-header {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .step-card-notes {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .step-card-pedals {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .step-card-fret {
+    font-size: 10px;
+    margin-top: 4px;
+  }
 
   /* ── Legend ── */
   .legend-label {
@@ -126,37 +266,19 @@
     color: var(--text-dim);
     margin: 1.25rem 0 0.6rem;
   }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    display: flex; align-items: center; gap: 7px;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--text-mid);
   }
-  .legend-swatch {
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+  .legend-swatch { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 
   /* ── Voicing toggles ── */
-  .voicing-grid {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-  }
+  .voicing-grid { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
   .voicing-btn {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 11px; font-weight: 500;
     padding: 6px 12px;
     border-radius: 3px;
     border: 1px solid var(--border2);
@@ -166,48 +288,270 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     transition: all 0.08s;
-    display: flex;
-    align-items: center;
-    gap: 7px;
+    display: flex; align-items: center; gap: 7px;
   }
-  .voicing-btn .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    opacity: 0.3;
-    transition: opacity 0.08s;
-  }
+  .voicing-btn .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; opacity: 0.3; transition: opacity 0.08s; }
   .voicing-btn.active .dot { opacity: 1; }
   .voicing-btn.active { color: var(--text); border-color: #444; }
   .voicing-btn:hover { border-color: #555; color: var(--text); }
+
+  /* ── Motion toggle ── */
+  .motion-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    overflow: hidden;
+    width: fit-content;
+  }
+  .motion-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    background: var(--bg2);
+    border: none;
+    border-right: 1px solid var(--border2);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.08s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .motion-btn:last-child { border-right: none; }
+  .motion-btn .motion-icon { font-size: 14px; line-height: 1; }
+  .motion-btn.active { background: var(--bg3); color: var(--teal); }
+  .motion-btn:hover:not(.active) { color: var(--text); background: var(--bg3); }
+  .motion-desc {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+    min-height: 14px;
+  }
+
+  /* ── Walk result ── */
+  .walk-result {
+    margin-top: 0.5rem;
+  }
+  .walk-result-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .no-result {
+    color: var(--text-dim);
+    font-size: 12px;
+    padding: 1rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  /* step dot numbering on neck */
+  .step-indicator {
+    font-family: 'Syne', sans-serif;
+    font-size: 9px; font-weight: 800;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-title">Steel Note Finder</div>
-  <div class="header-sub">Williams 400 · E9 · Frets 0 – 12</div>
+  <div class="header-sub">Williams 400 · E9 · Frets 0–12</div>
 </header>
 
 <div class="main">
-  <div class="selector-label">Select notes — click to toggle</div>
-  <div class="note-grid" id="note-grid"></div>
-  <div class="summary" id="summary"></div>
-  <div class="neck-wrap">
-    <svg id="neck" viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="switchTab('finder')">Note Finder</button>
+    <button class="mode-tab" onclick="switchTab('walk')">Scale Walk</button>
   </div>
-  <div class="legend-label" id="legend-label" style="display:none">Voicing key</div>
-  <div class="legend" id="legend"></div>
 
-  <div class="selector-label" style="margin-top:1.5rem;">Voicings — click to hide/show</div>
-  <div class="voicing-grid" id="voicing-grid"></div>
+  <!-- ══ NOTE FINDER PANEL ══ -->
+  <div class="panel active" id="panel-finder">
+    <div class="selector-label">Select notes — click to toggle</div>
+    <div class="note-grid" id="note-grid"></div>
+    <div class="summary" id="summary"></div>
+    <div class="neck-wrap">
+      <svg id="neck" viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="legend-label" id="legend-label" style="display:none">Voicing key</div>
+    <div class="legend" id="legend"></div>
+    <div class="selector-label" style="margin-top:1.5rem;">Voicings — click to hide/show</div>
+    <div class="voicing-grid" id="voicing-grid"></div>
+  </div>
+
+  <!-- ══ SCALE WALK PANEL ══ -->
+  <div class="panel" id="panel-walk">
+
+    <div class="walk-config">
+      <div class="config-group">
+        <div class="config-label">Target chord root</div>
+        <div class="note-select-mini" id="walk-root-grid"></div>
+      </div>
+      <div class="config-group">
+        <div class="config-label">Chord quality</div>
+        <select class="config-select" id="walk-quality">
+          <option value="maj">Major</option>
+          <option value="dom7">Dominant 7</option>
+          <option value="maj7">Major 7</option>
+          <option value="min">Minor</option>
+          <option value="min7">Minor 7</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <div class="config-label">Harmonize in</div>
+        <select class="config-select" id="walk-interval">
+          <option value="6">6ths</option>
+          <option value="3">3rds</option>
+          <option value="4">4ths</option>
+          <option value="5">5ths</option>
+          <option value="10">10ths (3rds + octave)</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <div class="config-label">Scale</div>
+        <select class="config-select" id="walk-scale">
+          <option value="major">Major (Ionian)</option>
+          <option value="mixo">Mixolydian</option>
+          <option value="dorian">Dorian</option>
+          <option value="pentatonic">Major Pentatonic</option>
+          <option value="blues">Blues</option>
+          <option value="chromatic">Chromatic</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <div class="config-label">Steps to walk</div>
+        <select class="config-select" id="walk-steps">
+          <option value="2">2 steps</option>
+          <option value="3">3 steps</option>
+          <option value="4" selected>4 steps</option>
+          <option value="5">5 steps</option>
+          <option value="6">6 steps</option>
+          <option value="8">8 steps</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <div class="config-label">Walk direction</div>
+        <select class="config-select" id="walk-dir">
+          <option value="up">Up to target (ascending)</option>
+          <option value="down">Down to target (descending)</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <div class="config-label">Motion priority</div>
+        <div class="motion-toggle">
+          <button class="motion-btn active" data-mode="easiest" onclick="selectMotion(this)">
+            <span class="motion-icon">◎</span>Easiest
+          </button>
+          <button class="motion-btn" data-mode="smoothest" onclick="selectMotion(this)">
+            <span class="motion-icon">〰</span>Smoothest
+          </button>
+          <button class="motion-btn" data-mode="directional" onclick="selectMotion(this)">
+            <span class="motion-icon">→</span>Directional
+          </button>
+        </div>
+        <div class="motion-desc" id="motion-desc">Minimize pedal/lever use</div>
+      </div>
+    </div>
+
+    <button class="walk-btn" onclick="computeWalk()">▶ Find Walk</button>
+
+    <div class="walk-result" id="walk-result"></div>
+
+  </div>
 </div>
 
 <script>
+// ═══════════════════════════════════════════════════════
+//  MUSIC THEORY
+// ═══════════════════════════════════════════════════════
 const chromatic = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-function shift(note, sem) { return chromatic[(chromatic.indexOf(note)+sem+120)%12]; }
+function noteIdx(n) { return chromatic.indexOf(n); }
+function shiftNote(n, sem) { return chromatic[(noteIdx(n)+sem+120)%12]; }
 
+// Scale intervals from root (semitone offsets of each degree)
+const SCALES = {
+  major:      [0,2,4,5,7,9,11],
+  mixo:       [0,2,4,5,7,9,10],
+  dorian:     [0,2,3,5,7,9,10],
+  pentatonic: [0,2,4,7,9],
+  blues:      [0,3,5,6,7,10],
+  chromatic:  [0,1,2,3,4,5,6,7,8,9,10,11],
+};
+
+// Chord tones (semitone offsets from root)
+const CHORD_TONES = {
+  maj:  [0,4,7],
+  dom7: [0,4,7,10],
+  maj7: [0,4,7,11],
+  min:  [0,3,7],
+  min7: [0,3,7,10],
+};
+
+// Given a root and scale, return the N-note scale starting at root
+function getScale(root, scaleName) {
+  const ri = noteIdx(root);
+  return SCALES[scaleName].map(s => chromatic[(ri+s)%12]);
+}
+
+// Given a note, find the next note up in scale from it
+function scaleStepFrom(note, scale, dir=1) {
+  // dir: 1=up, -1=down
+  const idx = scale.indexOf(note);
+  if (idx === -1) return null;
+  const nextIdx = (idx + dir + scale.length) % scale.length;
+  return scale[nextIdx];
+}
+
+// Harmonize a melody note with the given interval (in scale degrees) above/below
+// Returns the harmonizing note using the same scale
+function harmonizeNote(melodyNote, scale, intervalDegrees) {
+  const idx = scale.indexOf(melodyNote);
+  if (idx === -1) {
+    // Chromatic fallback: find nearest scale note
+    return null;
+  }
+  const harmIdx = (idx + intervalDegrees) % scale.length;
+  return scale[harmIdx];
+}
+
+// Build a walk: array of {melody, harmony} note pairs, ending on targetRoot chord
+function buildWalk(targetRoot, quality, scaleName, intervalDegrees, numSteps, dir) {
+  const scale = getScale(targetRoot, scaleName);
+  const chordTones = CHORD_TONES[quality].map(s => shiftNote(targetRoot, s));
+
+  // The last step must be the root (melody) harmonized with interval
+  // Walk backwards numSteps in scale
+  const steps = [];
+
+  // Find the index of targetRoot in scale
+  const rootInScale = scale.indexOf(targetRoot);
+
+  for (let i = 0; i < numSteps; i++) {
+    // Step 0 = the target chord (last), step numSteps-1 = start
+    const scaleOffset = dir === 'up' ? -(numSteps - 1 - i) : (numSteps - 1 - i);
+    const melIdx = ((rootInScale + scaleOffset) % scale.length + scale.length) % scale.length;
+    const melody = scale[melIdx];
+    const harmIdx = ((melIdx + intervalDegrees) % scale.length + scale.length) % scale.length;
+    const harmony = scale[harmIdx];
+    steps.push({ melody, harmony, stepNum: i });
+  }
+  return steps;
+}
+
+// ═══════════════════════════════════════════════════════
+//  E9 PEDAL STEEL NECK DATA
+// ═══════════════════════════════════════════════════════
 const openStrings = {1:'F#',2:'D#',3:'G#',4:'E',5:'B',6:'G#',7:'F#',8:'E',9:'D',10:'B'};
+
+// Changes: {s: semitones, v: voicing/pedal name}
 const stringChanges = {
   1:[{s:2,v:'RKL'}],
   2:[{s:1,v:'RKL'},{s:-2,v:'RKR'}],
@@ -221,39 +565,46 @@ const stringChanges = {
   10:[{s:2,v:'A'},{s:-1,v:'VKL'}],
 };
 
-const COLORS = {
-  open:'#888878', A:'#c8a84a', B:'#4a9ee0', C:'#b858c8',
-  LKL:'#48c870', LKR:'#88d030', RKL:'#d84848', RKR:'#d87038', VKL:'#38c0c0'
-};
-const VOICING_ORDER = ['open','A','B','C','LKL','LKR','RKL','RKR','VKL'];
-
-// Position marker colors matching the physical steel
-const PM = {
-  3:  { fill:'#5a5a00', line:'#9a9a00', label:'#c8c830' },  // yellow/olive
-  5:  { fill:'#4a0c0c', line:'#802020', label:'#c03030' },  // red/maroon
-  7:  { fill:'#081430', line:'#183070', label:'#3870c0' },  // blue/navy
-  9:  { fill:'#043030', line:'#0c7878', label:'#18b0b0' },  // teal/cyan
-  12: { fill:'#302810', line:'#604818', label:'#987028' },  // warm tan
-};
-
-const activeVoicings = new Set(VOICING_ORDER);
-
-function buildData(fret) {
-  const data = {};
-  for (let s=1;s<=10;s++) {
-    const base = shift(openStrings[s], fret);
-    const entries = activeVoicings.has('open') ? [{note:base,voicing:'open'}] : [];
-    const seen = new Set([base]);
-    for (const ch of stringChanges[s]) {
-      if (!activeVoicings.has(ch.v)) continue;
-      const n = shift(base, ch.s);
-      if (!seen.has(n)) { seen.add(n); entries.push({note:n,voicing:ch.v}); }
+// Build a map: for each fret, for each string, all reachable notes and which voicing gets them
+function buildNeckMap() {
+  const map = {}; // map[fret][string] = [{note, voicing}, ...]
+  for (let fret = 0; fret <= 12; fret++) {
+    map[fret] = {};
+    for (let s = 1; s <= 10; s++) {
+      const base = shiftNote(openStrings[s], fret);
+      const entries = [{note:base, voicing:'open'}];
+      const seen = new Set([base]);
+      for (const ch of stringChanges[s]) {
+        const n = shiftNote(base, ch.s);
+        if (!seen.has(n)) {
+          seen.add(n);
+          entries.push({note:n, voicing:ch.v});
+        }
+      }
+      map[fret][s] = entries;
     }
-    data[s] = entries;
   }
-  return data;
+  return map;
 }
+const NECK_MAP = buildNeckMap();
 
+// Voicing complexity cost (prefer open, then single pedals, then knee levers)
+const VOICING_COST  = { open:0, A:1, B:1, C:1, LKL:2, LKR:2, RKL:2, RKR:2, VKL:2 };
+const VOICING_ORDER = ['open','A','B','C','LKL','LKR','RKL','RKR','VKL'];
+const COLORS        = { open:'#888878', A:'#c8a84a', B:'#4a9ee0', C:'#b858c8',
+                        LKL:'#48c870', LKR:'#88d030', RKL:'#d84848', RKR:'#d87038', VKL:'#38c0c0' };
+const STEP_COLORS   = ['#c8a84a','#4a9ee0','#48c870','#d84848','#b858c8','#38c0c0','#d87038','#e8e0a0'];
+
+// ═══════════════════════════════════════════════════════
+//  NECK DRAWING
+// ═══════════════════════════════════════════════════════
+const PM = {
+  3:  { fill:'#5a5a00', line:'#9a9a00', label:'#c8c830' },
+  5:  { fill:'#4a0c0c', line:'#802020', label:'#c03030' },
+  7:  { fill:'#081430', line:'#183070', label:'#3870c0' },
+  9:  { fill:'#043030', line:'#0c7878', label:'#18b0b0' },
+  12: { fill:'#302810', line:'#604818', label:'#987028' },
+};
 const FRETS=12, L=72, R=950, T=42, B=290;
 const neckW=R-L, neckH=B-T, DOT_R=13;
 
@@ -264,49 +615,61 @@ function fretX(f) {
 }
 function stringY(s) { return T+((s-1)/9)*neckH; }
 
-const activeNotes = new Set(['E']);
-
-function render() {
-  const svg = document.getElementById('neck');
-  const usedVoicings = new Set();
-  const matchList = [];
+function drawNeckBase() {
   let out = '';
-
-  // Neck body
   out += `<rect x="${L}" y="${T}" width="${neckW}" height="${neckH}" fill="#131410" rx="2"/>`;
-
-  // Position marker columns — shade the space to the RIGHT of each marked fret
   for (const [fi,pm] of Object.entries(PM)) {
-    const f=parseInt(fi), x1=fretX(f), x2=f<FRETS?fretX(f+1):R;
+    const f=parseInt(fi), x1=f>0?fretX(f-1):L, x2=fretX(f);
     out += `<rect x="${x1}" y="${T}" width="${x2-x1}" height="${neckH}" fill="${pm.fill}" opacity="0.6"/>`;
   }
-
-  // Nut
   out += `<rect x="${L-3}" y="${T}" width="5" height="${neckH}" fill="#908858" rx="1"/>`;
-
-  // Fret lines
   for (let f=1;f<=FRETS;f++) {
     const x=fretX(f), pm=PM[f];
     out += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="${pm?pm.line:'#303028'}" stroke-width="${pm?2:1.5}"/>`;
   }
-
-  // Strings
   for (let s=1;s<=10;s++) {
     const y=stringY(s), sw=(0.6+(s-1)*0.12).toFixed(2);
     out += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#284a30" stroke-width="${sw}"/>`;
     out += `<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="10" font-family="'IBM Plex Mono',monospace" fill="#404038">S${s}</text>`;
     out += `<text x="${R+8}" y="${y+4}" text-anchor="start" font-size="10" font-family="'IBM Plex Mono',monospace" fill="#383830">${openStrings[s]}</text>`;
   }
-
-  // Fret number labels
   for (let f=0;f<=FRETS;f++) {
     const x=fretX(f), pm=PM[f];
     const col = pm ? pm.label : '#383830';
     const weight = (f===0||f===12) ? '600' : '400';
     out += `<text x="${x}" y="${T-12}" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono',monospace" font-weight="${weight}" fill="${col}">${f}</text>`;
   }
+  return out;
+}
 
-  // Dots ON fret lines — show all active notes
+// ═══════════════════════════════════════════════════════
+//  NOTE FINDER
+// ═══════════════════════════════════════════════════════
+const activeNotes    = new Set(['E']);
+const activeVoicings = new Set(['open','A','B','C','LKL','LKR','RKL','RKR','VKL']);
+
+function buildData(fret) {
+  const data = {};
+  for (let s=1;s<=10;s++) {
+    const base = shiftNote(openStrings[s], fret);
+    const entries = activeVoicings.has('open') ? [{note:base,voicing:'open'}] : [];
+    const seen = new Set([base]);
+    for (const ch of stringChanges[s]) {
+      if (!activeVoicings.has(ch.v)) continue;
+      const n = shiftNote(base, ch.s);
+      if (!seen.has(n)) { seen.add(n); entries.push({note:n,voicing:ch.v}); }
+    }
+    data[s] = entries;
+  }
+  return data;
+}
+
+function render() {
+  const svg = document.getElementById('neck');
+  const usedVoicings = new Set();
+  const matchList = [];
+  let out = drawNeckBase();
+
   for (let fret=0;fret<=FRETS;fret++) {
     const data=buildData(fret), x=fretX(fret);
     for (let s=1;s<=10;s++) {
@@ -314,18 +677,15 @@ function render() {
       if (!matches.length) continue;
       const y=stringY(s);
       matches.forEach(m => { usedVoicings.add(m.voicing); matchList.push({fret,string:s,voicing:m.voicing,note:m.note}); });
-
       if (matches.length===1) {
         const col=COLORS[matches[0].voicing]||'#888';
-        const note=matches[0].note;
-        const fs=note.length>1?8.5:10;
+        const note=matches[0].note, fs=note.length>1?8.5:10;
         out += `<circle cx="${x}" cy="${y}" r="${DOT_R}" fill="${col}" opacity="0.94"/>`;
         out += `<text x="${x}" y="${y+0.5}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-family="'Syne',sans-serif" font-weight="700" fill="#0a0b08">${note}</text>`;
       } else {
         matches.forEach((m,i) => {
           const col=COLORS[m.voicing]||'#888';
-          const note=m.note;
-          const fs=note.length>1?8.5:10;
+          const note=m.note, fs=note.length>1?8.5:10;
           const oy=y+(i-(matches.length-1)/2)*(DOT_R*2.3);
           out += `<circle cx="${x}" cy="${oy}" r="${DOT_R}" fill="${col}" opacity="0.94"/>`;
           out += `<text x="${x}" y="${oy+0.5}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-family="'Syne',sans-serif" font-weight="700" fill="#0a0b08">${note}</text>`;
@@ -333,17 +693,14 @@ function render() {
       }
     }
   }
-
   svg.innerHTML = out;
 
-  // Summary
   const noteList = [...activeNotes].join('  ·  ');
-  const totalPositions = matchList.length;
+  const total = matchList.length;
   document.getElementById('summary').innerHTML = activeNotes.size
-    ? `<span class="note-name">${noteList}</span> &nbsp;·&nbsp; <span class="count">${totalPositions} position${totalPositions!==1?'s':''}</span>`
+    ? `<span class="note-name">${noteList}</span> &nbsp;·&nbsp; <span class="count">${total} position${total!==1?'s':''}</span>`
     : `<span style="color:var(--text-dim)">select a note to begin</span>`;
 
-  // Legend
   const hasMatches = usedVoicings.size > 0;
   document.getElementById('legend-label').style.display = hasMatches ? '' : 'none';
   document.getElementById('legend').innerHTML = VOICING_ORDER.filter(v=>usedVoicings.has(v)).map(v =>
@@ -351,8 +708,8 @@ function render() {
   ).join('');
 }
 
-// Build note buttons — toggle multi-select
-const grid = document.getElementById('note-grid');
+// Build note buttons
+const noteGrid = document.getElementById('note-grid');
 chromatic.forEach(n => {
   const btn = document.createElement('button');
   btn.className = 'note-btn' + (activeNotes.has(n)?' active':'');
@@ -362,14 +719,11 @@ chromatic.forEach(n => {
     else { activeNotes.add(n); btn.classList.add('active'); }
     render();
   };
-  grid.appendChild(btn);
+  noteGrid.appendChild(btn);
 });
 
 // Build voicing toggle buttons
-const VOICING_LABELS = {
-  open:'Open', A:'A Pedal', B:'B Pedal', C:'C Pedal',
-  LKL:'LKL', LKR:'LKR', RKL:'RKL', RKR:'RKR', VKL:'VKL'
-};
+const VOICING_LABELS = { open:'Open', A:'A Pedal', B:'B Pedal', C:'C Pedal', LKL:'LKL', LKR:'LKR', RKL:'RKL', RKR:'RKR', VKL:'VKL' };
 const vGrid = document.getElementById('voicing-grid');
 VOICING_ORDER.forEach(v => {
   const btn = document.createElement('button');
@@ -384,6 +738,488 @@ VOICING_ORDER.forEach(v => {
 });
 
 render();
+
+// ═══════════════════════════════════════════════════════
+//  NECK POSITION HELPERS (shared by walk engine)
+// ═══════════════════════════════════════════════════════
+
+// For a given note, find all positions on the neck {fret, string, voicing}
+function findNotePositions(note) {
+  const positions = [];
+  for (let fret = 0; fret <= 12; fret++) {
+    for (let s = 1; s <= 10; s++) {
+      for (const e of NECK_MAP[fret][s]) {
+        if (e.note === note) positions.push({fret, string:s, voicing:e.voicing, note});
+      }
+    }
+  }
+  return positions;
+}
+
+function isCompatible(v1, v2) {
+  if (v1 === v2) return true;
+  if ((v1==='A'&&v2==='C')||(v1==='C'&&v2==='A')) return false;
+  return true;
+}
+
+function chordCost(pos1, pos2) {
+  if (!isCompatible(pos1.voicing, pos2.voicing)) return Infinity;
+  const voicingCount = new Set([pos1.voicing, pos2.voicing].filter(v=>v!=='open')).size;
+  return VOICING_COST[pos1.voicing] + VOICING_COST[pos2.voicing] + voicingCount * 0.5;
+}
+
+// All valid two-note positions for a melody+harmony pair — best one per fret
+function allPositionsForStep(melodyNote, harmonyNote) {
+  const melPos = findNotePositions(melodyNote);
+  const harmPos = findNotePositions(harmonyNote);
+  const fretToMel = {}, fretToHarm = {};
+  for (const p of melPos)  (fretToMel[p.fret]  = fretToMel[p.fret]  || []).push(p);
+  for (const p of harmPos) (fretToHarm[p.fret] = fretToHarm[p.fret] || []).push(p);
+
+  const byFret = {};
+  for (const fret of Object.keys(fretToMel)) {
+    if (!fretToHarm[fret]) continue;
+    for (const mp of fretToMel[fret]) {
+      for (const hp of fretToHarm[fret]) {
+        if (mp.string === hp.string) continue;
+        const cost = chordCost(mp, hp);
+        if (cost < Infinity) {
+          const fi = parseInt(fret);
+          if (!byFret[fi] || cost < byFret[fi].cost)
+            byFret[fi] = { fret: fi, mel: mp, harm: hp, cost };
+        }
+      }
+    }
+  }
+  return Object.values(byFret);
+}
+
+// ═══════════════════════════════════════════════════════
+//  WALK ENGINE — string-pair voice leading model
+// ═══════════════════════════════════════════════════════
+
+// Returns all notes reachable on a single string at a given fret
+// as [{note, voicing}]
+function stringNotesAt(str, fret) {
+  const base = shiftNote(openStrings[str], fret);
+  const results = [{note: base, voicing: 'open'}];
+  const seen = new Set([base]);
+  for (const ch of stringChanges[str]) {
+    const n = shiftNote(base, ch.s);
+    if (!seen.has(n)) { seen.add(n); results.push({note: n, voicing: ch.v}); }
+  }
+  return results;
+}
+
+// Voicing cost for a single string's voicing
+function voicingCost(v) { return VOICING_COST[v] || 0; }
+
+// Are two voicings compatible when applied simultaneously?
+function compatible(v1, v2) {
+  if (v1 === v2) return true;
+  // A and C both raise string 5 — using both is redundant/conflicting
+  if ((v1==='A'&&v2==='C')||(v1==='C'&&v2==='A')) return false;
+  return true;
+}
+
+// Prefer A pedal over C pedal when only string 5 is involved
+// (C also moves string 4 which we may not want)
+function preferredVoicing(v, str) {
+  // If C pedal is used just for string 5, A pedal does the same with less side effect
+  return v; // keep as-is, cost model handles this
+}
+
+// Find all ways to play (noteA on strA) AND (noteB on strB) at the same fret
+// Returns [{fret, strA:{note,voicing}, strB:{note,voicing}, cost}]
+function findPairsOnStrings(noteA, strA, noteB, strB) {
+  const results = [];
+  for (let fret = 0; fret <= 12; fret++) {
+    const optsA = stringNotesAt(strA, fret).filter(o => o.note === noteA);
+    const optsB = stringNotesAt(strB, fret).filter(o => o.note === noteB);
+    for (const a of optsA) {
+      for (const b of optsB) {
+        if (!compatible(a.voicing, b.voicing)) continue;
+        // Prefer A over C on string 5
+        const va = (a.voicing === 'C' && strA === 5) ? 'A' : a.voicing;
+        const vb = (b.voicing === 'C' && strB === 5) ? 'A' : b.voicing;
+        const cost = voicingCost(va) + voicingCost(vb);
+        results.push({ fret, strA: {note: noteA, voicing: va, string: strA},
+                               strB: {note: noteB, voicing: vb, string: strB}, cost });
+      }
+    }
+  }
+  return results;
+}
+
+// Find ALL adjacent string pairs (1-2, 2-3, 3-4, ... 9-10)
+// plus the primary pairs for E9: 3+5, 1+3, 4+8, etc.
+const STRING_PAIRS = [
+  [3,5],[1,3],[2,4],[4,6],[5,7],[6,8],[7,9],[8,10],
+  [1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]
+];
+
+// For a target chord, find the best string pair and fret+voicing
+// Returns {strHigh, strLow, fret, highPos, lowPos, cost}
+function findTargetChordPosition(root, quality, preferHigh) {
+  // Chord tones
+  const tones = CHORD_TONES[quality].map(s => shiftNote(root, s));
+  // We want two chord tones — try root+3rd, root+5th, 3rd+5th, root+7th
+  const tonePairs = [];
+  for (let i = 0; i < tones.length; i++)
+    for (let j = i+1; j < tones.length; j++)
+      tonePairs.push([tones[i], tones[j]]);
+
+  let best = null;
+  for (const [strA, strB] of STRING_PAIRS) {
+    for (const [tA, tB] of tonePairs) {
+      // Try both assignments
+      for (const [nA, nB] of [[tA,tB],[tB,tA]]) {
+        const pairs = findPairsOnStrings(nA, strA, nB, strB);
+        for (const p of pairs) {
+          if (!best || p.cost < best.cost) {
+            best = { strHigh: strA, strLow: strB,
+                     highPos: p.strA, lowPos: p.strB,
+                     fret: p.fret, cost: p.cost };
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
+// ── Global DP walk solver ─────────────────────────────────
+// Given the harmonized scale steps, locked string pair and voice assignment,
+// and motion mode, find the best sequence of fret positions.
+//
+// Each step: { melody (note for strHigh), harmony (note for strLow) }
+// Returns array of { fret, highPos, lowPos, cost } or null per step
+
+function solveWalkOnStrings(walkSteps, strHigh, strLow, motionMode, walkDir) {
+  // Build candidates for each step
+  const stepCandidates = walkSteps.map(step => {
+    const pairs = findPairsOnStrings(step.melody, strHigh, step.harmony, strLow);
+    // Deduplicate by fret — keep best cost per fret
+    const byFret = {};
+    for (const p of pairs) {
+      if (!byFret[p.fret] || p.cost < byFret[p.fret].cost) byFret[p.fret] = p;
+    }
+    return Object.values(byFret);
+  });
+
+  const n = stepCandidates.length;
+  if (n === 0) return [];
+
+  // Check if any step has zero candidates
+  const missing = stepCandidates.findIndex(cs => cs.length === 0);
+
+  // DP: dp[j] = {totalCost, path[]}
+  let dp = stepCandidates[0].map(c => ({ totalCost: c.cost, path: [c] }));
+
+  for (let i = 1; i < n; i++) {
+    const next = stepCandidates[i];
+    if (next.length === 0) {
+      // No candidates — carry forward with null
+      dp = dp.map(prev => ({ totalCost: prev.totalCost, path: [...prev.path, null] }));
+      continue;
+    }
+    const newDp = next.map(nc => {
+      let bestCost = 1e9, bestPrev = null;
+      for (let k = 0; k < dp.length; k++) {
+        const prev = dp[k];
+        // Find last non-null fret in path
+        const prevPos = [...prev.path].reverse().find(p => p !== null);
+        const prevFret = prevPos ? prevPos.fret : nc.fret;
+        const delta = nc.fret - prevFret;
+        const abs   = Math.abs(delta);
+
+        let t;
+        if (motionMode === 'easiest') {
+          t = nc.cost * 2 + abs * 0.1; // voicing-first, tiny fret tiebreaker
+        } else if (motionMode === 'smoothest') {
+          t = abs * 4 + nc.cost;       // fret movement first, voicing secondary
+        } else {
+          // directional: strongly prefer monotone movement
+          const preferredSign = walkDir === 'up' ? 1 : -1;
+          const wrongWay = (delta !== 0 && delta * preferredSign < 0);
+          const stayPut  = (delta === 0 && i > 0); // penalise staying on same fret
+          t = abs * 2
+            + (wrongWay ? abs * 12 : 0)
+            + (stayPut  ? 8 : 0)
+            + nc.cost;
+        }
+
+        const total = prev.totalCost + t;
+        if (total < bestCost) { bestCost = total; bestPrev = k; }
+      }
+      return {
+        totalCost: bestCost,
+        path: bestPrev !== null ? [...dp[bestPrev].path, nc] : [nc]
+      };
+    });
+    dp = newDp;
+  }
+
+  let best = null;
+  for (const state of dp) if (!best || state.totalCost < best.totalCost) best = state;
+  return best ? best.path : [];
+}
+
+// ── Main walk computation ─────────────────────────────────
+// Tries all string pairs, picks the one that voices the target chord
+// and produces the best overall walk.
+function computeWalkSolution(walkSteps, targetRoot, quality, motionMode, walkDir) {
+  const tones = CHORD_TONES[quality].map(s => shiftNote(targetRoot, s));
+  const tonePairs = [];
+  for (let i = 0; i < tones.length; i++)
+    for (let j = i+1; j < tones.length; j++)
+      tonePairs.push([tones[i], tones[j]]);
+
+  // Last step notes
+  const lastStep = walkSteps[walkSteps.length - 1];
+
+  let bestResult = null;
+  let bestScore = 1e9;
+
+  for (const [strA, strB] of STRING_PAIRS) {
+    // Try both voice assignments (which note on which string)
+    for (const [melStr, harmStr] of [[strA,strB],[strB,strA]]) {
+      // The last step must be playable on these strings
+      const targetCheck = findPairsOnStrings(lastStep.melody, melStr, lastStep.harmony, harmStr);
+      if (targetCheck.length === 0) continue;
+
+      const path = solveWalkOnStrings(walkSteps, melStr, harmStr, motionMode, walkDir);
+      if (!path || path.length === 0) continue;
+
+      // Score: how many nulls, total fret range, cost of target step
+      const nullCount  = path.filter(p => p === null).length;
+      const frets      = path.filter(p => p !== null).map(p => p.fret);
+      const fretRange  = frets.length > 1 ? Math.max(...frets) - Math.min(...frets) : 0;
+      const targetCost = path[path.length-1]?.cost || 99;
+
+      // Prefer: fewest nulls, reasonable fret range (not too compressed), low target cost
+      // Also strongly prefer STRING_PAIRS[0] (3+5) when scores are close
+      const pairBonus  = (strA === 3 && strB === 5) ? -2 : 0;
+      const score = nullCount * 100 + targetCost * 3 + Math.max(0, 3 - fretRange) * 5 + pairBonus;
+
+      if (score < bestScore) {
+        bestScore = score;
+        bestResult = { path, strHigh: melStr, strLow: harmStr };
+      }
+    }
+  }
+
+  return bestResult;
+}
+
+// ═══════════════════════════════════════════════════════
+//  WALK PANEL UI
+// ═══════════════════════════════════════════════════════
+let walkRoot = 'E';
+const walkRootGrid = document.getElementById('walk-root-grid');
+chromatic.forEach(n => {
+  const btn = document.createElement('button');
+  btn.className = 'note-mini-btn' + (n===walkRoot?' active':'');
+  btn.textContent = n;
+  btn.onclick = () => {
+    walkRoot = n;
+    walkRootGrid.querySelectorAll('.note-mini-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  };
+  walkRootGrid.appendChild(btn);
+});
+
+const MOTION_DESCS = {
+  easiest:     'Minimize pedal / lever use',
+  smoothest:   'Minimize bar movement across neck',
+  directional: 'Keep bar moving one direction (uses Walk Direction)'
+};
+function selectMotion(btn) {
+  document.querySelectorAll('.motion-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('motion-desc').textContent = MOTION_DESCS[btn.dataset.mode] || '';
+}
+
+function computeWalk() {
+  const quality    = document.getElementById('walk-quality').value;
+  const scaleName  = document.getElementById('walk-scale').value;
+  const intervalDeg= parseInt(document.getElementById('walk-interval').value);
+  const numSteps   = parseInt(document.getElementById('walk-steps').value);
+  const dir        = document.getElementById('walk-dir').value;
+  const motionMode = document.querySelector('.motion-btn.active')?.dataset.mode || 'easiest';
+
+  const intervalScaleDeg = {6:5, 3:2, 4:3, 5:4, 10:9}[intervalDeg] || 5;
+  const intervalLabel    = {6:'6ths',3:'3rds',4:'4ths',5:'5ths',10:'10ths'}[intervalDeg] || '6ths';
+
+  const walkSteps = buildWalk(walkRoot, quality, scaleName, intervalScaleDeg, numSteps, dir);
+  const result    = computeWalkSolution(walkSteps, walkRoot, quality, motionMode, dir);
+
+  if (!result) {
+    document.getElementById('walk-result').innerHTML =
+      `<div class="no-result">No walk found for this combination. Try a different scale, interval, or chord.</div>`;
+    return;
+  }
+
+  // Merge path positions back into walkSteps
+  const solved = walkSteps.map((step, i) => {
+    const pos = result.path[i];
+    return {
+      ...step,
+      pos: pos ? {
+        fret:  pos.fret,
+        mel:   { ...pos.strA, string: result.strHigh },
+        harm:  { ...pos.strB, string: result.strLow },
+      } : null,
+      strHigh: result.strHigh,
+      strLow:  result.strLow,
+    };
+  });
+
+  renderWalkResult(solved, intervalLabel, numSteps, scaleName, quality, motionMode,
+                   result.strHigh, result.strLow);
+}
+
+function voicingDescription(pos) {
+  if (!pos) return '—';
+  const vSet = new Set([pos.mel.voicing, pos.harm.voicing]);
+  vSet.delete('open');
+  if (vSet.size === 0) return 'Open';
+  // Deduplicate A/C since they do the same thing on string 5
+  return [...vSet].join(' + ');
+}
+
+function renderWalkResult(solved, intervalLabel, numSteps, scaleName, quality, motionMode, strHigh, strLow) {
+  const resultDiv = document.getElementById('walk-result');
+  const allFound  = solved.every(s => s.pos !== null);
+  const qualityLabel = {maj:'Major',dom7:'Dom7',maj7:'Maj7',min:'Minor',min7:'Min7'}[quality] || quality;
+  const scaleLabel   = {major:'Major',mixo:'Mixolydian',dorian:'Dorian',pentatonic:'Major Pentatonic',blues:'Blues',chromatic:'Chromatic'}[scaleName] || scaleName;
+  const modeLabel    = {easiest:'Easiest',smoothest:'Smoothest',directional:'Directional'}[motionMode] || motionMode;
+
+  let cards = '';
+  solved.forEach((step, i) => {
+    const isTarget = i === solved.length - 1;
+    const col      = STEP_COLORS[i % STEP_COLORS.length];
+    const vDesc    = voicingDescription(step.pos);
+    const fretStr  = step.pos ? `Fret ${step.pos.fret}` : 'Not found';
+    const sDesc    = `S${strHigh} + S${strLow}`;
+    const melV     = step.pos ? step.pos.mel.voicing : '';
+    const harmV    = step.pos ? step.pos.harm.voicing : '';
+    const s3label  = melV  !== 'open' ? `S${strHigh}: ${melV}`  : `S${strHigh}: open`;
+    const s5label  = harmV !== 'open' ? `S${strLow}: ${harmV}` : `S${strLow}: open`;
+
+    cards += `
+      <div class="step-card" style="border-color:${col}22; border-left: 3px solid ${col};">
+        <div class="step-card-header" style="color:${col}">${isTarget ? '◆ Target' : `Step ${i+1}`}</div>
+        <div class="step-card-notes" style="color:${col}">${step.melody} / ${step.harmony}</div>
+        <div class="step-card-fret" style="color:var(--text-mid)">${fretStr} &nbsp; ${sDesc}</div>
+        <div class="step-card-pedals" style="line-height:1.6">${s3label}<br>${s5label}</div>
+      </div>`;
+  });
+
+  const neckSvg = buildWalkNeck(solved, strHigh, strLow);
+
+  const usedVoicings = new Set();
+  solved.forEach(s => {
+    if (s.pos) { usedVoicings.add(s.pos.mel.voicing); usedVoicings.add(s.pos.harm.voicing); }
+  });
+  const legendHtml = VOICING_ORDER.filter(v => usedVoicings.has(v)).map(v =>
+    `<div class="legend-item"><div class="legend-swatch" style="background:${COLORS[v]}"></div>${v==='open'?'Open':v}</div>`
+  ).join('');
+
+  resultDiv.innerHTML = `
+    <div class="walk-result-title">
+      ${walkRoot} ${qualityLabel} · ${scaleLabel} · ${intervalLabel} · ${numSteps} steps
+      <span style="color:var(--text-dim);font-size:10px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;margin-left:10px">${modeLabel}</span>
+      <span style="color:var(--teal);font-size:10px;font-weight:400;letter-spacing:0.12em;margin-left:10px">S${strHigh} + S${strLow}</span>
+    </div>
+    ${!allFound ? '<div class="no-result" style="margin-bottom:1rem;color:#d87038">⚠ One or more steps could not be voiced on these strings at any fret.</div>' : ''}
+    <div class="walk-steps">${cards}</div>
+    <div class="neck-wrap">
+      <svg id="neck2" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg">${neckSvg}</svg>
+    </div>
+    <div class="legend-label">Pedal / lever key</div>
+    <div class="legend">${legendHtml}</div>
+    <div class="legend-label" style="margin-top:1rem;">Step colors</div>
+    <div class="legend">
+      ${solved.map((s,i) => `<div class="legend-item">
+        <div class="legend-swatch" style="background:${STEP_COLORS[i%STEP_COLORS.length]};width:12px;height:12px;border-radius:2px"></div>
+        ${i===solved.length-1?'Target':('Step '+(i+1))} · ${s.melody}/${s.harmony}
+      </div>`).join('')}
+    </div>
+  `;
+}
+
+function buildWalkNeck(solved, strHigh, strLow) {
+  const dummySvg = document.createElement('svg');
+  let out = drawNeckBase(dummySvg);
+
+  // Highlight the two active strings more visibly
+  for (const s of [strHigh, strLow]) {
+    const y = stringY(s);
+    out += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#444438" stroke-width="8" opacity="0.4"/>`;
+  }
+
+  // Draw bar trajectory line between step frets along the midline of the two strings
+  const yMid = (stringY(strHigh) + stringY(strLow)) / 2;
+  for (let i = 0; i < solved.length - 1; i++) {
+    const a = solved[i].pos, b = solved[i+1].pos;
+    if (!a || !b) continue;
+    const col = STEP_COLORS[i % STEP_COLORS.length];
+    out += `<line x1="${fretX(a.fret)}" y1="${yMid}" x2="${fretX(b.fret)}" y2="${yMid}"
+              stroke="${col}" stroke-width="2" stroke-dasharray="5 3" opacity="0.5"/>`;
+  }
+
+  solved.forEach((step, stepIdx) => {
+    if (!step.pos) return;
+    const col      = STEP_COLORS[stepIdx % STEP_COLORS.length];
+    const isTarget = stepIdx === solved.length - 1;
+    const x        = fretX(step.pos.fret);
+    const r        = DOT_R + (isTarget ? 2 : 0);
+
+    // High string dot (melody)
+    const ym   = stringY(strHigh);
+    const mNote = step.melody;
+    out += `<circle cx="${x}" cy="${ym}" r="${r}" fill="${col}" opacity="0.94"/>`;
+    out += `<text x="${x}" y="${ym+0.5}" text-anchor="middle" dominant-baseline="middle"
+              font-size="${mNote.length>1?8:10}" font-family="'Syne',sans-serif" font-weight="700" fill="#0a0b08">${mNote}</text>`;
+
+    // Low string dot (harmony) — slightly dimmer
+    const yh   = stringY(strLow);
+    const hNote = step.harmony;
+    out += `<circle cx="${x}" cy="${yh}" r="${r}" fill="${col}" opacity="0.72"/>`;
+    out += `<text x="${x}" y="${yh+0.5}" text-anchor="middle" dominant-baseline="middle"
+              font-size="${hNote.length>1?8:10}" font-family="'Syne',sans-serif" font-weight="700" fill="#0a0b08">${hNote}</text>`;
+
+    // Step badge above nut area
+    const badgeY = T - 26;
+    const label  = isTarget ? '◆' : String(stepIdx + 1);
+    out += `<circle cx="${x}" cy="${badgeY}" r="9" fill="${col}" opacity="0.85"/>`;
+    out += `<text x="${x}" y="${badgeY+0.5}" text-anchor="middle" dominant-baseline="middle"
+              font-size="9" font-family="'Syne',sans-serif" font-weight="800" fill="#0a0b08">${label}</text>`;
+
+    // Per-string voicing labels below neck
+    const mVoicing = step.pos.mel.voicing  !== 'open' ? step.pos.mel.voicing  : '·';
+    const hVoicing = step.pos.harm.voicing !== 'open' ? step.pos.harm.voicing : '·';
+    out += `<text x="${x}" y="${B+14}" text-anchor="middle" font-size="8"
+              font-family="'IBM Plex Mono',monospace" fill="${col}" opacity="0.8">S${strHigh}:${mVoicing}</text>`;
+    out += `<text x="${x}" y="${B+24}" text-anchor="middle" font-size="8"
+              font-family="'IBM Plex Mono',monospace" fill="${col}" opacity="0.6">S${strLow}:${hVoicing}</text>`;
+  });
+
+  return out;
+}
+
+// ═══════════════════════════════════════════════════════
+//  TAB SWITCHING
+// ═══════════════════════════════════════════════════════
+function switchTab(name) {
+  document.querySelectorAll('.mode-tab').forEach((t,i) => {
+    const names = ['finder','walk'];
+    t.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+}
 </script>
 </body>
 </html>
