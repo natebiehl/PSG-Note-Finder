@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steel Guitar Note Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d0e0b;
+    --bg2:       #141510;
+    --bg3:       #1a1b16;
+    --border:    #252620;
+    --border2:   #32332c;
+    --text:      #c4c5b0;
+    --text-dim:  #52534a;
+    --text-mid:  #888878;
+    --gold:      #c8a84a;
+    --gold-dim:  #7a6428;
+    --teal:      #2ab8a8;
+    --teal-dim:  #1a6860;
+    --bright:    #e4e5d0;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── Main ── */
+  .main { padding: 1.5rem 2rem 2.5rem; max-width: 1100px; }
+
+  /* ── Note selector ── */
+  .selector-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .note-grid {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .note-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border2);
+    background: var(--bg2);
+    color: var(--text-mid);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.08s;
+    letter-spacing: 0.01em;
+  }
+  .note-btn:hover { border-color: var(--gold-dim); color: var(--text); }
+  .note-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--bg3);
+  }
+
+  /* ── Summary line ── */
+  .summary {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    min-height: 16px;
+  }
+  .summary .note-name { color: var(--gold); font-weight: 600; }
+  .summary .count { color: var(--teal); }
+
+  /* ── Neck container ── */
+  .neck-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.5rem 0.75rem 1rem;
+    overflow-x: auto;
+  }
+  svg#neck { display: block; width: 100%; min-width: 700px; }
+
+  /* ── Legend ── */
+  .legend-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 1.25rem 0 0.6rem;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+  }
+  .legend-swatch {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Voicing toggles ── */
+  .voicing-grid {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .voicing-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 3px;
+    border: 1px solid var(--border2);
+    background: var(--bg2);
+    color: var(--text-dim);
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.08s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .voicing-btn .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: 0.3;
+    transition: opacity 0.08s;
+  }
+  .voicing-btn.active .dot { opacity: 1; }
+  .voicing-btn.active { color: var(--text); border-color: #444; }
+  .voicing-btn:hover { border-color: #555; color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">Steel Note Finder</div>
+  <div class="header-sub">Williams 400 · E9 · Frets 0 – 12</div>
+</header>
+
+<div class="main">
+  <div class="selector-label">Select notes — click to toggle</div>
+  <div class="note-grid" id="note-grid"></div>
+  <div class="summary" id="summary"></div>
+  <div class="neck-wrap">
+    <svg id="neck" viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div class="legend-label" id="legend-label" style="display:none">Voicing key</div>
+  <div class="legend" id="legend"></div>
+
+  <div class="selector-label" style="margin-top:1.5rem;">Voicings — click to hide/show</div>
+  <div class="voicing-grid" id="voicing-grid"></div>
+</div>
+
+<script>
+const chromatic = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function shift(note, sem) { return chromatic[(chromatic.indexOf(note)+sem+120)%12]; }
+
+const openStrings = {1:'F#',2:'D#',3:'G#',4:'E',5:'B',6:'G#',7:'F#',8:'E',9:'D',10:'B'};
+const stringChanges = {
+  1:[{s:2,v:'RKL'}],
+  2:[{s:1,v:'RKL'},{s:-2,v:'RKR'}],
+  3:[{s:1,v:'B'}],
+  4:[{s:2,v:'C'},{s:-1,v:'LKL'},{s:1,v:'LKR'}],
+  5:[{s:2,v:'A'},{s:2,v:'C'},{s:-1,v:'VKL'}],
+  6:[{s:1,v:'B'},{s:-2,v:'RKL'}],
+  7:[],
+  8:[{s:-1,v:'LKL'},{s:1,v:'LKR'}],
+  9:[{s:-1,v:'RKR'}],
+  10:[{s:2,v:'A'},{s:-1,v:'VKL'}],
+};
+
+const COLORS = {
+  open:'#888878', A:'#c8a84a', B:'#4a9ee0', C:'#b858c8',
+  LKL:'#48c870', LKR:'#88d030', RKL:'#d84848', RKR:'#d87038', VKL:'#38c0c0'
+};
+const VOICING_ORDER = ['open','A','B','C','LKL','LKR','RKL','RKR','VKL'];
+
+// Position marker colors matching the physical steel
+const PM = {
+  3:  { fill:'#5a5a00', line:'#9a9a00', label:'#c8c830' },  // yellow/olive
+  5:  { fill:'#4a0c0c', line:'#802020', label:'#c03030' },  // red/maroon
+  7:  { fill:'#081430', line:'#183070', label:'#3870c0' },  // blue/navy
+  9:  { fill:'#043030', line:'#0c7878', label:'#18b0b0' },  // teal/cyan
+  12: { fill:'#302810', line:'#604818', label:'#987028' },  // warm tan
+};
+
+const activeVoicings = new Set(VOICING_ORDER);
+
+function buildData(fret) {
+  const data = {};
+  for (let s=1;s<=10;s++) {
+    const base = shift(openStrings[s], fret);
+    const entries = activeVoicings.has('open') ? [{note:base,voicing:'open'}] : [];
+    const seen = new Set([base]);
+    for (const ch of stringChanges[s]) {
+      if (!activeVoicings.has(ch.v)) continue;
+      const n = shift(base, ch.s);
+      if (!seen.has(n)) { seen.add(n); entries.push({note:n,voicing:ch.v}); }
+    }
+    data[s] = entries;
+  }
+  return data;
+}
+
+const FRETS=12, L=72, R=950, T=42, B=290;
+const neckW=R-L, neckH=B-T, DOT_R=13;
+
+function fretX(f) {
+  if (f===0) return L;
+  const ratio=1-Math.pow(2,-f/12), maxR=1-Math.pow(2,-FRETS/12);
+  return L+(ratio/maxR)*neckW;
+}
+function stringY(s) { return T+((s-1)/9)*neckH; }
+
+const activeNotes = new Set(['E']);
+
+function render() {
+  const svg = document.getElementById('neck');
+  const usedVoicings = new Set();
+  const matchList = [];
+  let out = '';
+
+  // Neck body
+  out += `<rect x="${L}" y="${T}" width="${neckW}" height="${neckH}" fill="#131410" rx="2"/>`;
+
+  // Position marker columns — shade the space to the RIGHT of each marked fret
+  for (const [fi,pm] of Object.entries(PM)) {
+    const f=parseInt(fi), x1=fretX(f), x2=f<FRETS?fretX(f+1):R;
+    out += `<rect x="${x1}" y="${T}" width="${x2-x1}" height="${neckH}" fill="${pm.fill}" opacity="0.6"/>`;
+  }
+
+  // Nut
+  out += `<rect x="${L-3}" y="${T}" width="5" height="${neckH}" fill="#908858" rx="1"/>`;
+
+  // Fret lines
+  for (let f=1;f<=FRETS;f++) {
+    const x=fretX(f), pm=PM[f];
+    out += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="${pm?pm.line:'#303028'}" stroke-width="${pm?2:1.5}"/>`;
+  }
+
+  // Strings
+  for (let s=1;s<=10;s++) {
+    const y=stringY(s), sw=(0.6+(s-1)*0.12).toFixed(2);
+    out += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#284a30" stroke-width="${sw}"/>`;
+    out += `<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="10" font-family="'IBM Plex Mono',monospace" fill="#404038">S${s}</text>`;
+    out += `<text x="${R+8}" y="${y+4}" text-anchor="start" font-size="10" font-family="'IBM Plex Mono',monospace" fill="#383830">${openStrings[s]}</text>`;
+  }
+
+  // Fret number labels
+  for (let f=0;f<=FRETS;f++) {
+    const x=fretX(f), pm=PM[f];
+    const col = pm ? pm.label : '#383830';
+    const weight = (f===0||f===12) ? '600' : '400';
+    out += `<text x="${x}" y="${T-12}" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono',monospace" font-weight="${weight}" fill="${col}">${f}</text>`;
+  }
+
+  // Dots ON fret lines — show all active notes
+  for (let fret=0;fret<=FRETS;fret++) {
+    const data=buildData(fret), x=fretX(fret);
+    for (let s=1;s<=10;s++) {
+      const matches=data[s].filter(e=>activeNotes.has(e.note));
+      if (!matches.length) continue;
+      const y=stringY(s);
+      matches.forEach(m => { usedVoicings.add(m.voicing); matchList.push({fret,string:s,voicing:m.voicing,note:m.note}); });
+
+      if (matches.length===1) {
+        const col=COLORS[matches[0].voicing]||'#888';
+        const note=matches[0].note;
+        const fs=note.length>1?8.5:10;
+        out += `<circle cx="${x}" cy="${y}" r="${DOT_R}" fill="${col}" opacity="0.94"/>`;
+        out += `<text x="${x}" y="${y+0.5}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-family="'Syne',sans-serif" font-weight="700" fill="#0a0b08">${note}</text>`;
+      } else {
+        matches.forEach((m,i) => {
+          const col=COLORS[m.voicing]||'#888';
+          const note=m.note;
+          const fs=note.length>1?8.5:10;
+          const oy=y+(i-(matches.length-1)/2)*(DOT_R*2.3);
+          out += `<circle cx="${x}" cy="${oy}" r="${DOT_R}" fill="${col}" opacity="0.94"/>`;
+          out += `<text x="${x}" y="${oy+0.5}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-family="'Syne',sans-serif" font-weight="700" fill="#0a0b08">${note}</text>`;
+        });
+      }
+    }
+  }
+
+  svg.innerHTML = out;
+
+  // Summary
+  const noteList = [...activeNotes].join('  ·  ');
+  const totalPositions = matchList.length;
+  document.getElementById('summary').innerHTML = activeNotes.size
+    ? `<span class="note-name">${noteList}</span> &nbsp;·&nbsp; <span class="count">${totalPositions} position${totalPositions!==1?'s':''}</span>`
+    : `<span style="color:var(--text-dim)">select a note to begin</span>`;
+
+  // Legend
+  const hasMatches = usedVoicings.size > 0;
+  document.getElementById('legend-label').style.display = hasMatches ? '' : 'none';
+  document.getElementById('legend').innerHTML = VOICING_ORDER.filter(v=>usedVoicings.has(v)).map(v =>
+    `<div class="legend-item"><div class="legend-swatch" style="background:${COLORS[v]}"></div>${v==='open'?'Open':v}</div>`
+  ).join('');
+}
+
+// Build note buttons — toggle multi-select
+const grid = document.getElementById('note-grid');
+chromatic.forEach(n => {
+  const btn = document.createElement('button');
+  btn.className = 'note-btn' + (activeNotes.has(n)?' active':'');
+  btn.textContent = n;
+  btn.onclick = () => {
+    if (activeNotes.has(n)) { activeNotes.delete(n); btn.classList.remove('active'); }
+    else { activeNotes.add(n); btn.classList.add('active'); }
+    render();
+  };
+  grid.appendChild(btn);
+});
+
+// Build voicing toggle buttons
+const VOICING_LABELS = {
+  open:'Open', A:'A Pedal', B:'B Pedal', C:'C Pedal',
+  LKL:'LKL', LKR:'LKR', RKL:'RKL', RKR:'RKR', VKL:'VKL'
+};
+const vGrid = document.getElementById('voicing-grid');
+VOICING_ORDER.forEach(v => {
+  const btn = document.createElement('button');
+  btn.className = 'voicing-btn active';
+  btn.innerHTML = `<span class="dot" style="background:${COLORS[v]}"></span>${VOICING_LABELS[v]}`;
+  btn.onclick = () => {
+    if (activeVoicings.has(v)) { activeVoicings.delete(v); btn.classList.remove('active'); }
+    else { activeVoicings.add(v); btn.classList.add('active'); }
+    render();
+  };
+  vGrid.appendChild(btn);
+});
+
+render();
+</script>
+</body>
+</html>
